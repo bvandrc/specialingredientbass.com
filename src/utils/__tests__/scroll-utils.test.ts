@@ -14,12 +14,9 @@ const mockScrollable = (scrollTop: number) => {
 describe('scrollElement', () => {
   it('scrolls by the delta, snapping to either end from inside the magnet', () => {
     const SCROLLS = [
-      // Nowhere near either end, so the delta lands where it lands.
-      { scrollTop: 300, delta: 100, top: 400 },
-      // 60 - 30 = 30, inside 50px of the top.
-      { scrollTop: 60, delta: -30, top: 0 },
-      // 540 + 30 = 570, inside 50px of the 600px maximum.
-      { scrollTop: 540, delta: 30, top: 1000 },
+      { scrollTop: 300, delta: 100, top: 400 }, // nowhere near either end, so the delta lands where it lands
+      { scrollTop: 60, delta: -30, top: 0 }, // 60 - 30 = 30, inside 50px of the top
+      { scrollTop: 540, delta: 30, top: 1000 }, // 540 + 30 = 570, inside 50px of the 600px maximum
     ]
 
     for (const { scrollTop, delta, top } of SCROLLS) {
